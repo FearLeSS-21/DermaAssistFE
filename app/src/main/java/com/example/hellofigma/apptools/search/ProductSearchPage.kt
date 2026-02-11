@@ -13,39 +13,86 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.hellofigma.facediseases.acne.ProductCard
-import com.example.hellofigma.facediseases.acne.ProductGrid
 import com.example.hellofigma.apptools.navigationbar.ReusableBottomNavigationBar
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-
-// Sample Product data class
-data class Product(val id: String, val name: String, val description: String)
+import com.example.hellofigma.ui.theme.*
+import com.example.hellofigma.ui.utils.Product
+import com.example.hellofigma.R
+import com.example.hellofigma.ui.components.ProductCard
+import kotlin.random.Random
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchPage(navController: NavController, modifier: Modifier = Modifier) {
-    // Sample product list (replace with ViewModel or repository in a real app)
+
     val products = remember {
         listOf(
-            Product("0", "Cleanser", "Gentle face cleanser"),
-            Product("1", "Moisturizer", "Hydrating cream"),
-            Product("2", "Serum", "Vitamin C serum"),
-            Product("3", "Sunscreen", "SPF 50 protection")
+            Product(
+                imageRes = R.drawable.ac2,
+                name = "Moisturizer",
+                description = "Hydrating cream",
+                size = "50g",
+                usage = "Apply after cleansing",
+                ingredients = "Shea Butter, Glycerin",
+                price = Random.nextInt(200, 501)
+            ),
+            Product(
+                imageRes = R.drawable.ac3,
+                name = "Serum",
+                description = "Vitamin C serum",
+                size = "30ml",
+                usage = "Apply on clean skin",
+                ingredients = "Vitamin C, Hyaluronic Acid",
+                price = Random.nextInt(200, 501)
+            ),
+            Product(
+                imageRes = R.drawable.ac4,
+                name = "Sunscreen",
+                description = "SPF 50 protection",
+                size = "60ml",
+                usage = "Apply before sun exposure",
+                ingredients = "Zinc Oxide, Titanium Dioxide",
+                price = Random.nextInt(200, 501)
+            ),
+            Product(
+                imageRes = R.drawable.ac5,
+                name = "Acne Cream",
+                description = "Reduces acne scars",
+                size = "50g",
+                usage = "Apply twice daily",
+                ingredients = "Salicylic Acid, Tea Tree Oil",
+                price = Random.nextInt(200, 501)
+            ),
+            Product(
+                imageRes = R.drawable.ac6,
+                name = "Eczema Relief",
+                description = "Moisturizes skin",
+                size = "100g",
+                usage = "Apply after bathing",
+                ingredients = "Colloidal Oatmeal, Glycerin",
+                price = Random.nextInt(200, 501)
+            ),
+            Product(
+                imageRes = R.drawable.ac7,
+                name = "Dark Spot Serum",
+                description = "Brightens skin",
+                size = "30ml",
+                usage = "Apply on affected areas",
+                ingredients = "Niacinamide, Vitamin C",
+                price = Random.nextInt(200, 501)
+            )
         )
     }
+
     var searchQuery by remember { mutableStateOf("") }
 
-    // Filter products based on search query
     val filteredProducts = products.filter {
-        it.name.contains(searchQuery, ignoreCase = true) || it.description.contains(searchQuery, ignoreCase = true)
+        it.name.contains(searchQuery, ignoreCase = true) ||
+                it.description.contains(searchQuery, ignoreCase = true)
     }
 
     Scaffold(
@@ -54,62 +101,61 @@ fun SearchPage(navController: NavController, modifier: Modifier = Modifier) {
                 title = {
                     Column {
                         Text(
-                            text = "Search Products",
+                            text = "Hello Zeyad!",
                             fontSize = 28.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = Color(0xFF4741A6),
-                            style = TextStyle(fontFamily = FontFamily.Cursive)
+                            color = Primary
                         )
                         Text(
-                            text = "Find Your Skin Care",
+                            text = "Search Products",
                             fontSize = 16.sp,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = TextSecondary
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color(0xFFFBFBFB))
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = BottomNavBackground)
             )
         },
         bottomBar = { ReusableBottomNavigationBar(navController) },
-        containerColor = Color(0xFFFBFBFB),
-        modifier = modifier.fillMaxSize()
+        containerColor = BottomNavBackground
     ) { padding ->
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 16.dp)
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(Modifier.height(8.dp))
 
-            // Search input
             TextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFFE6E6E6), RoundedCornerShape(12.dp)),
+                    .background(SearchBarBackground, RoundedCornerShape(12.dp)),
                 placeholder = { Text("Search by name, product, etc.") },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear", modifier = Modifier.size(24.dp))
+                            Icon(Icons.Default.Clear, contentDescription = "Clear")
                         }
                     }
                 },
                 colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color(0xFFE6E6E6),
-                    unfocusedContainerColor = Color(0xFFE6E6E6),
+                    focusedContainerColor = SearchBarBackground,
+                    unfocusedContainerColor = SearchBarBackground,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
-                    cursorColor = Color(0xFF4741A6)
+                    cursorColor = Primary
                 ),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { /* Triggered on search key press */ }),
-                textStyle = TextStyle(fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
+                keyboardActions = KeyboardActions(onSearch = { })
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
+
+            val displayProducts = if (searchQuery.isNotEmpty()) filteredProducts else products
 
             if (searchQuery.isNotEmpty()) {
                 Text(
@@ -118,41 +164,26 @@ fun SearchPage(navController: NavController, modifier: Modifier = Modifier) {
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    contentPadding = PaddingValues(bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.weight(1f) // Fill available space
-                ) {
-                    items(filteredProducts.size) { index ->
-                        val product = filteredProducts[index]
-                        ProductCard(
-                            navController = navController,
-                            productId = product.id.toIntOrNull() ?: 0 // Convert String id to Int, default to 0 if invalid
-                        )
-                    }
-                }
             } else {
                 Text(
-                    text = "Explore Products",
+                    "Explore Products",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
-                ProductGrid(
-                    navController = navController,
-                    modifier = Modifier.weight(1f) // Fill available space
-                )
+            }
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                items(displayProducts.size) { index ->
+                    ProductCard(product = displayProducts[index])
+                }
             }
         }
-    }
-}
-
-@Preview(showBackground = true, widthDp = 412, heightDp = 865)
-@Composable
-fun SearchPagePreview() {
-    MaterialTheme {
-        SearchPage(navController = rememberNavController())
     }
 }
