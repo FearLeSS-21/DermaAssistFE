@@ -151,37 +151,71 @@ fun CamScreen(navController: NavHostController) {
             modifier = Modifier.fillMaxSize()
         )
 
-        // Rules Dialog
+// Rules Dialog
         if (showRulesDialog) {
             Dialog(onDismissRequest = { }) {
                 Card(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    shape = RoundedCornerShape(24.dp), // Slightly rounder for a modern look
                     colors = CardDefaults.cardColors(containerColor = White)
                 ) {
                     Column(
                         modifier = Modifier.padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Camera Rules", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = BlackText)
-                        Spacer(Modifier.height(12.dp))
-                        listOf(
-                            "• Center face in frame",
-                            "• Use good lighting",
-                            "• Keep hair above head",
-                            "• Stay still during capture",
-                            "• Avoid objects on face",
-                            "• No shadows or reflections"
-                        ).forEach {
-                            Text(it, fontSize = 16.sp, color = BlackText, modifier = Modifier.padding(vertical = 4.dp))
+                        Text(
+                            text = "Camera Rules",
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = BlackText
+                        )
+
+                        Spacer(Modifier.height(16.dp))
+
+                        // Rules List
+                        val rules = listOf(
+                            "Center face in frame",
+                            "Use good lighting",
+                            "Keep hair above head",
+                            "Stay still during capture",
+                            "Avoid objects on face",
+                            "No shadows or reflections"
+                        )
+
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            rules.forEach { rule ->
+                                Row(
+                                    modifier = Modifier.padding(vertical = 6.dp),
+                                    verticalAlignment = Alignment.Top // Keeps bullet at the top of the line
+                                ) {
+                                    Text(
+                                        text = "•",
+                                        fontSize = 20.sp,
+                                        color = Primary, // Using your theme's Primary color
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.width(24.dp) // Fixed width for alignment
+                                    )
+                                    Text(
+                                        text = rule,
+                                        fontSize = 16.sp,
+                                        color = BlackText.copy(alpha = 0.8f),
+                                        lineHeight = 22.sp,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
+                            }
                         }
-                        Spacer(Modifier.height(20.dp))
+
+                        Spacer(Modifier.height(24.dp))
+
                         Button(
                             onClick = { showRulesDialog = false },
-                            modifier = modernButtonModifier,
+                            modifier = modernButtonModifier.fillMaxWidth(), // Make button wider
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)
                         ) {
-                            Text("Okay", color = White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text("Got it!", color = White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
